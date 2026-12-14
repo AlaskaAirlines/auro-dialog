@@ -43,9 +43,10 @@ Presents information that needs people's immediate attention in a window on top 
 
 ### Events
 
-| Name   | Description                   |
-| ------ | ----------------------------- |
-| toggle | Fires when the dialog closes. |
+| Name               | Description                                                                                                                                                                                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| auroDialog-toggled | Fires when the dialog opens or closes. The event's `detail` has `expanded`, which is true when the dialog is open, and `eventType`, the reason the dialog changed, such as `click` or `keydown`. `eventType` is `unknown` when no reason is given. |
+| toggle             | Fires when the dialog closes.                                                                                                                                                                                                                      |
 
 ### Slots
 

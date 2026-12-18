@@ -27,10 +27,10 @@ import tokensCss from "./styles/tokens.scss";
 
 const MOBILE_BREAKPOINT = '--ds-grid-breakpoint-md';
 /**
- * @slot header - Text for the dialog's heading, which also names the dialog for screen readers. Isn't shown when `unformatted` is set.
- * @slot content - Content for the body of the dialog.
- * @slot footer - Action buttons for the dialog, such as Close. A `modal` dialog needs a button here, because it has no close button. Isn't shown when `unformatted` is set.
- * @slot ariaLabel.dialog.close - Text screen readers read for the close button, for example "Close dialog". Defaults to "Close". Has no effect when `modal` is set, because a modal dialog has no close button.
+ * @slot header - Text for the dialog's heading, which also names the dialog for screen readers. Isn't shown when `unformatted` is set. {@category ui}
+ * @slot content - Content for the body of the dialog. {@category ui}
+ * @slot footer - Action buttons for the dialog, such as Close. A `modal` dialog needs a button here, because it has no close button. Isn't shown when `unformatted` is set. {@category ui}
+ * @slot ariaLabel.dialog.close - Text screen readers read for the close button, for example "Close dialog". Defaults to "Close". Has no effect when `modal` is set, because a modal dialog has no close button. {@category a11y}
  * @event {Event} toggle - Fires when the dialog closes.
  * @event {CustomEvent<{ expanded: boolean; eventType: string; }>} auroDialog-toggled - Fires when the dialog opens or closes. The event's `detail` has `expanded`, which is true when the dialog is open, and `eventType`, the reason the dialog changed, such as `click` or `keydown`. `eventType` is `unknown` when no reason is given.
  * @cssprop --ds-auro-dialog-container-color - Background color of the dialog window.
@@ -98,6 +98,7 @@ export default class ComponentBase extends LitElement {
        * Sets the close button's color. Use `inverse` for a light button over dark content, such as a dark image in an unformatted dialog. Has no effect when `modal` is set.
        * @type {'default'|'inverse'}
        * @default 'default'
+       * @category ui
        */
       closeButtonAppearance: {
         type: String,
@@ -107,6 +108,7 @@ export default class ComponentBase extends LitElement {
 
       /**
        * Sets the large size, which is the default. Add `lg` with `sm` or `md` to use the large size on mobile and the smaller size on desktop. Has no effect on its own.
+       * @category ui
        */
       lg: {
         type: Boolean,
@@ -115,6 +117,7 @@ export default class ComponentBase extends LitElement {
 
       /**
        * Sets the medium size. Add `lg` with `md` to use the large size on mobile and the medium size on desktop.
+       * @category ui
        */
       md: {
         type: Boolean,
@@ -123,6 +126,7 @@ export default class ComponentBase extends LitElement {
 
       /**
        * Requires people to take an explicit action to close the dialog. The close button is hidden, and `Esc` and clicks outside the dialog don't close it, so add a button in the `footer` slot that closes it. Use it only when people must decide or acknowledge something before continuing.
+       * @category behavior
        */
       modal: { type: Boolean },
 
@@ -130,6 +134,7 @@ export default class ComponentBase extends LitElement {
        * Deprecated: Use `close-button-appearance="inverse"` instead.
        * Sets the close button to a light color for use on dark backgrounds.
        * @deprecated Use `close-button-appearance="inverse"` instead.
+       * @category ui
        */
       onDark: {
         type: Boolean,
@@ -139,6 +144,7 @@ export default class ComponentBase extends LitElement {
 
       /**
        * Shows the dialog. Remove the `open` attribute or set the property to `false` to hide it.
+       * @category behavior
        */
       isPopoverVisible: {
         type: Boolean,
@@ -158,6 +164,7 @@ export default class ComponentBase extends LitElement {
 
       /**
        * Sets the small size, the narrowest on desktop and the shortest on mobile. Add `lg` with `sm` to use the large size on mobile and the small size on desktop.
+       * @category ui
        */
       sm: {
         type: Boolean,
@@ -175,6 +182,7 @@ export default class ComponentBase extends LitElement {
 
       /**
        * Removes the built-in header, content, and footer layout so the `content` slot fills the dialog edge to edge. The close button is still shown unless `modal` is set.
+       * @category ui
        */
       unformatted: {
         type: Boolean,

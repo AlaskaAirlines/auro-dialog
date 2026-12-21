@@ -174,7 +174,8 @@ export default class ComponentBase extends LitElement {
       /**
        * Sets a fallback element to focus when the dialog closes. Focus returns to the element that was active when the dialog opened, and uses `triggerElement` only when no element was active.
        * @type {HTMLElement}
-      */
+       * @category a11y
+       */
       triggerElement: {
         type: Object,
         attribute: false
@@ -194,6 +195,7 @@ export default class ComponentBase extends LitElement {
   /**
    * Shows the dialog when set to `true` and hides it when set to `false`. Reads as `true` while the dialog is open.
    * @type {boolean}
+   * @category behavior
    */
   get open() {
     return this.isPopoverVisible;
